@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Desired Apartment Profile</title>
+<meta name="description" content="Please fill in this short questionnaire. It takes 2–3 minutes and helps us quickly find an apartment in Belgrade that matches your needs.">
+<meta property="og:title" content="Desired Apartment Profile">
+<meta property="og:description" content="Please fill in this short questionnaire. It takes no more than 2–3 minutes and helps us quickly find the right apartment for you. Thank you 😊">
+<meta property="og:image" content="https://onepagesuccess-for-all.github.io/kupac-en/preview.jpg">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:url" content="https://onepagesuccess-for-all.github.io/kupac-en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background: #0f0f10;
+    color: #eae6df;
+    font-family: 'Jost', Arial, sans-serif;
+  }
+
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+
+  header {
+    text-align: center;
+    padding: 28px 16px 16px;
+    border-bottom: 1px solid #2a2a2c;
+  }
+  header h1 {
+    font-family: 'Jost', sans-serif;
+    text-transform: uppercase;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: #d9b46a;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+  header h1::before, header h1::after {
+    content: "";
+    height: 1px;
+    width: 36px;
+    background: #8a7343;
+  }
+  @media (max-width: 480px) {
+    header h1::before, header h1::after {
+      display: none;
+    }
+  }
+  header p {
+    margin: 0 auto;
+    max-width: 640px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #b0aba2;
+  }
+  header p.how {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #8f8a81;
+  }
+
+  /* progress bar */
+  .progress-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #0f0f10;
+    padding: 10px 16px 14px;
+    border-bottom: 1px solid #2a2a2c;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: #b8b3a8;
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    width: 100%;
+    max-width: 100%;
+    height: 10px;
+    background: #232324;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #b98d3e, #e8c77e);
+    transition: width 0.3s ease;
+  }
+
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 100px;
+  }
+
+  .section {
+    border: 1px solid #262626;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    background: #161616;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #e8c77e;
+    font-weight: 600;
+  }
+  .section-header .num {
+    color: #6c6a64;
+    font-size: 0.8rem;
+    margin-right: 8px;
+  }
+  .chevron {
+    color: #d9b46a;
+    transition: transform 0.25s ease;
+    font-size: 1rem;
+  }
+  .section.open .chevron { transform: rotate(180deg); }
+
+  .section-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    padding: 0 16px;
+  }
+  .section.open .section-body {
+    max-height: 6000px;
+    padding: 0 16px 16px;
+  }
+
+  .opstina-block { margin-bottom: 10px; }
+  .opstina-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    cursor: pointer;
+    border-bottom: 1px solid #232323;
+  }
+  .opstina-title .plus {
+    color: #d9b46a;
+    font-size: 1.1rem;
+    width: 18px;
+    text-align: center;
+  }
+  .opstina-title span.name { font-size: 0.95rem; }
+  .naselja {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0 12px 26px;
+  }
+  .naselja.open { display: flex; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid #333;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: #cfcac0;
+    background: #1c1c1c;
+  }
+  .chip.selected {
+    background: #3a2f1a;
+    border-color: #d9b46a;
+    color: #f0d8a0;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  label.field-label {
+    display: block;
+    font-size: 0.82rem;
+    color: #b0aba2;
+    margin-bottom: 6px;
+  }
+  input[type="text"], input[type="number"], input[type="tel"], input[type="email"], textarea, select {
+    width: 100%;
+    max-width: 100%;
+    background: #1c1c1c;
+    border: 1px solid #333;
+    color: #eae6df;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px;
+    background: #1c1c1c;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+  .check-item.selected {
+    border-color: #d9b46a;
+    background: #241d10;
+  }
+  .check-item .box {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .check-item.selected .box::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d9b46a;
+    font-size: 12px;
+  }
+  .check-item .sr {
+    color: #9c9890;
+    font-size: 0.8rem;
+  }
+  .check-item .hint {
+    display: block;
+    color: #9c9890;
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+
+  .radio-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .radio-chip {
+    padding: 8px 14px;
+    border: 1px solid #333;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: #cfcac0;
+    background: #1c1c1c;
+  }
+  .radio-chip.selected {
+    background: #3a2f1a;
+    border-color: #d9b46a;
+    color: #f0d8a0;
+  }
+
+  .priority-note, .info-note {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #a39e94;
+    margin-bottom: 10px;
+  }
+  .info-note {
+    background: #1b1813;
+    border-left: 2px solid #8a7343;
+    padding: 8px 10px;
+    border-radius: 4px;
+  }
+  .info-note b { color: #e8c77e; font-weight: 500; }
+
+  footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0f0f10;
+    border-top: 1px solid #2a2a2c;
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    z-index: 60;
+  }
+  .btn {
+    flex: 1;
+    text-align: center;
+    padding: 13px 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg, #b98d3e, #e8c77e);
+    color: #1a1a1a;
+  }
+  .btn-secondary {
+    background: #1c1c1c;
+    color: #d9b46a;
+    border: 1px solid #d9b46a;
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 480px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .modal h3 { color: #d9b46a; margin-top: 0; }
+  .modal pre {
+    white-space: pre-wrap;
+    font-family: inherit;
+    font-size: 0.82rem;
+    background: #0f0f10;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #262626;
+    color: #d8d3c8;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .modal-actions .btn { flex: 1; min-width: 120px; }
+  .close-x {
+    float: right;
+    cursor: pointer;
+    color: #9c9890;
+    font-size: 1.2rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Desired Apartment Profile</h1>
+  <p>Please fill in this questionnaire. It takes no more than 2–3 minutes and helps us quickly find an apartment in Belgrade that matches your needs. Thank you 😊</p>
+  <p class="how">All questions are optional — answer only what matters to you. Tap a section to open it. In most questions you may select more than one answer.</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Completed</span>
+    <span id="progressText">0%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<main id="formRoot"></main>
+
+<footer>
+  <button class="btn btn-secondary" onclick="resetForm()">Clear all</button>
+  <button class="btn btn-primary" onclick="showSummary()">Send profile</button>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <span class="close-x" onclick="closeModal()">✕</span>
+    <h3>Your profile is ready</h3>
+    <p style="font-size:0.85rem;color:#9c9890;">Please check it, then send it using one of the options below.</p>
+    <pre id="summaryText"></pre>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="submitBtn" onclick="sendFormSubmit()">Send profile</button>
+      <button class="btn btn-secondary" onclick="sendWhatsApp()">WhatsApp</button>
+      <button class="btn btn-secondary" onclick="sendViber()">Viber</button>
+      <button class="btn btn-secondary" onclick="sendSMS()">SMS</button>
+      <button class="btn btn-secondary" onclick="copyText()">Copy text</button>
+    </div>
+    <p id="sendStatus" style="font-size:0.8rem;color:#9c9890;margin-top:10px;"></p>
+    <p style="font-size:0.76rem;color:#8a8579;margin-top:4px;">“Send profile” sends it to us directly by email. WhatsApp works with any WhatsApp account (phone or web). For Viber, the full text is copied automatically — when Viber opens, press and hold the message field and choose “Paste”.</p>
+  </div>
+</div>
+
+<script>
+/* ====================== DATA ======================
+   Every answer has an English text (shown to the buyer) and the original Serbian text
+   (used in the Serbian translation that the agency receives by email). */
+
+const OPSTINE = {
+  "Čukarica": ["Banovo brdo", "Golf", "Sunčana padina", "Košutnjak", "Repište", "Čukarička padina", "Filmski grad", "Cerak", "Cerak vinogradi", "Centar", "Vodovodska", "Ada Ciganlija", "Trgovačka", "Bele vode", "Žarkovo", "Julino brdo", "Železnik", "Rupčine", "Novi Železnik", "Careva Ćuprija", "Makiš", "Ibarska magistrala", "Sremčica", "Orlovača", "Velika Moštanica", "Rucka", "Umka", "Rušanj", "Ostružnica", "Pećani"],
+  "Novi Beograd": ["Ušće", "Blok 16 (TC Ušće)", "Sava centar", "Blok 18 (Staro sajmište)", "Blok 17", "Blok 15", "Blok 13", "Blok 14", "Blok 19a", "Blok 21", "Hotel Jugoslavija", "Blok 22", "Blok 20", "Blok 23", "Blok 30 (B92)", "Blok 24 (Super Vero)", "Blok 26", "Blok 28", "Blok 29", "Blok 31", "Blok 32", "Blok 33", "Blok 34 (Carina)", "Blok 1", "Blok 2", "Blok 3", "Blok 4", "Blok 5", "Blok 6", "Blok 7", "Blok 8", "Blok 8a", "Blok 9", "Blok 9a", "Blok 9b", "Blok 10", "Blok 11", "Blok 11a", "Blok 11b", "Blok 45 (TC Enjub)", "Blok 44 (TC Piramida)", "Blok 43", "Blok 42", "Blok 41 (Expo centar)", "Blok 41a (GTC)", "Blok 40", "Blok 39", "Blok 38", "Blok 37", "Blok 37a", "Blok 35 (SC 11. april)", "Arena", "Blok 61", "Blok 62", "Blok 63", "Blok 64", "Blok 65", "Blok 66", "Blok 66a", "Blok 67 (Belvil)", "Blok 67a (A blok)", "Blok 68", "Blok 69", "Blok 70 (kineski trž. centar)", "Blok 70a", "Blok 71", "Blok 72", "Blok 49", "Blok 53 (Kvantaš)", "Blok 58", "Blok 60", "Fontana", "Dr Ivana Ribara", "YUBC", "Hotel Hyatt", "Ada Međica", "Tošin bunar", "Savski nasip", "Trešnjinog cveta", "Stari Merkator", "Novi Merkator", "Stara Bežanija", "Bežanijska kosa 1", "Bežanijska kosa 2", "Bežanijska kosa 3", "Ledine"],
+  "Palilula": ["Tašmajdan", "Palilulska pijaca", "Botanička bašta", "Dalmatinska", "Ruzveltova", "Hadžipopovac", "Hala Pionir", "Cvijićeva", "Centar", "Profesorska kolonija", "Zira", "Bogoslovija", "Viline vode", "Poštanska štedionica", "27. marta", "Mašinski fakultet", "Bulevar despota Stefana", "Pančevački most", "Karaburma", "Višnjička Banja", "Lešće", "Ćalije", "Rospi ćuprija", "Krnjača", "Dunavski venac", "Višnjičko polje", "Zrenjaninski put", "Višnjica", "Besni Fok", "Kotež", "Mika Alas", "Kožara", "Ovča", "Slanci", "Padinska skela", "Kovilovo", "Veliko selo", "Ada Huja", "Bela stena", "Borča", "Borča Greda", "Pančevački put", "Jabučki Rit"],
+  "Rakovica": ["Kanarevo brdo", "Petlovo brdo", "Skojevsko naselje", "Novo Skojevsko naselje", "Miljakovac I", "Miljakovac II", "Centar", "Miljakovac III", "Vidikovac", "Vidikovačka padina", "Vidikovački venac", "Labudovo brdo", "Stari Košutnjak", "Rakovica (mesto)", "Kijevo", "Ibarska magistrala", "Kneževac", "Resnik"],
+  "Savski venac": ["Zeleni venac", "Balkanska", "Karađorđeva", "Beograđanka", "Nemanjina", "Sarajevska", "Bara Venecija", "Kneza Miloša", "Palata pravde", "Brankova", "Prokop", "Mostarska petlja", "Autokomanda", "Savski trg - Pristanište", "Centar", "Beograd na vodi", "Ekonomski fakultet", "Klinički centar", "Resavska", "Svetozara Markovića", "Sajam", "VMA", "Gavrila Principa", "Humska", "Višegradska", "Senjak", "Dedinje", "Topčider", "Kraljice Natalije", "Stadion Crvene zvezde", "Stadion Partizana", "Lisičji potok"],
+  "Stari grad": ["Trg Republike", "Knez Mihailova", "Kalemegdan", "Studentski trg", "Zeleni venac", "Obilićev venac", "Kosančićev venac", "Topličin venac", "Gundulićev venac", "Andrićev venac", "Kopitareva gradina", "25. maj", "Terazije", "Trg Nikole Pašića", "Cara Dušana", "Centar", "Skadarlija", "Dorćol", "Balkanska", "Politika", "Francuska", "Kralja Petra", "Kralja Milana", "Dunavski kej", "K-District", "London", "Atelje 212", "Skupština", "Dom omladine", "Takovska", "Bajlonijeva pijaca", "Savamala"],
+  "Voždovac": ["Vojislava Ilića", "Gospodara Vučića", "Franš", "Jove Ilića", "Autokomanda", "Bulevar oslobođenja", "Činovnička kolonija", "FON - Bilećka", "Hotel M", "Saobraćajni fakultet", "Bioskop Voždovac", "Voždovačka crkva", "Vojvode Stepe", "Braće Jerković", "Lekino brdo", "Pašino brdo", "Marinkova bara", "Zaplanjska", "Vitanovačka", "Trošarina", "Šumice", "Dušanovac", "Darvinova pošta", "Kumodraška", "Banjica", "Centar", "Naselje Stepa Stepanović", "Medaković 1", "Medaković 2", "Medaković 3", "TC Stadion", "Siva stena", "Farmaceutski fakultet", "Vojvode Vlahovića", "Torlak", "Medaković padina", "Konjarnik", "Ustanička", "Kumodraž", "Kumodraž selo", "Jajinci", "Mitrovo Brdo", "Gaj", "Pinosava", "Šuplja stena", "Rakovica selo", "Bubanj potok", "Avala", "Zuce", "Mala Utrina", "Beli potok", "Stepin lug", "Prnjavor", "Ripanj"],
+  "Vračar": ["Slavija", "Karađorđev park", "Kralja Milana", "Cvetni trg", "Hram svetog Save", "Neimar", "Bulevar kralja Aleksandra", "Pravni fakultet", "Resavska", "Krunska", "Krunski venac", "Kneza Miloša", "Južni bulevar", "Centar", "Gospodara Vučića", "Kalenić pijaca", "Svetozara Markovića", "Maksima Gorkog", "Beogradska", "Bulevar oslobođenja", "Čubura", "Crveni krst", "SC Vračar", "Savinac", "Gradić Pejton"],
+  "Zemun": ["Glavna", "Karađorđev trg", "Muhar", "Gardoš", "Gornji grad", "Kej", "Retenzija", "Donji grad", "Centar", "Save Kovačevića", "Grmovac", "Marija Bursać", "Prvomajska", "Novi grad", "Zemunske kapije", "Jelovac", "Mala pruga", "Meandri", "Pregrevica", "Tošin bunar", "Lido", "Kalvarija", "Šangaj", "Cara Dušana", "Ćukovac", "Dobanovačka", "Zemun Bačka", "Zelena avenija", "Galenika", "Plavi horizonti", "Železnička kolonija", "Autoput za Novi Sad", "Naselje Sveti Sava", "Kolonija Zmaj", "Bački Ilovik", "Sutjeska", "Zemun polje", "Vojni put", "Batajnički drum", "Batajnica", "Autoput za Zagreb", "Busije", "Altina", "Goveđi brod", "Ugrinovci", "Ugrinovačka", "13. maj", "Kamendin"],
+  "Zvezdara": ["Konjarnik", "Ustanička", "Bulevar kralja Aleksandra", "Dimitrija Tucovića", "Cvetkova pijaca", "Đeram pijaca", "Crveni krst", "Vukov Spomenik", "Zeleno brdo", "Slavujev venac", "Novo groblje", "Gradska bolnica", "Denkova bašta", "Lion", "Olimp", "Rudo", "Bulbulder", "Kluz", "Severni bulevar", "Učiteljsko naselje", "Lipov lad", "Depo", "Smederevski put", "Medaković 3", "Zvezdarska padina", "Zvezdara 2", "Zvezdara 3", "Zvezdarska šuma", "Mirijevo (staro)", "Mirijevo I", "Mirijevo II", "Mirijevo III", "Mirijevo IV", "Cvetanova ćuprija", "Veliki Mokri Lug", "Mali Mokri Lug", "Vojvode Vlahovića"],
+  "Barajevo": ["Vranić", "Karaula", "Trebež", "Beljina", "Nenadovac", "Lisović", "Šiljakovac", "Srednji kraj", "Dubrave", "Vitkovica", "Boždarevac", "Baćevac", "Stara Lipovica", "Manić", "Lipovica", "Glumčevo brdo", "Meljak", "Guncati", "Dražanovac", "Suva šuma", "Bela reka", "Lipovička šuma", "Arnajevo", "Gaj", "Taraiš", "Barajevo (mesto)", "Ravni gaj", "Rašića kraj", "Veliki Borak", "Pajšuma", "Rožanci", "Ibarska magistrala"],
+  "Grocka": ["Boleč", "Umčari", "Plavinci", "Smederevski put", "Ritopek", "Leštane", "Grocka (mesto)", "Kamendol", "Begaljica", "Zaklopača", "Vinča", "Živkovac", "Kaluđerica", "Pudarci", "Dražanj", "Brestovik", "Radmilovac", "Vrčin"],
+  "Lazarevac": ["Ćelije", "Bistrica", "Burovo", "Zeoke", "Strmovo", "Leskovac", "Arapovac", "Baroševac", "Sokolovo", "Junkovac", "Brajkovac", "Medoševac", "Lukavica", "Kruševica", "Dudovica", "Šušnjar", "Županjac", "Prkosava", "Mali Crljeni", "Lazarevac (mesto)", "Mirosaljci", "Stubica", "Trbušnica", "Petka", "Barzilovica", "Čibutkovica", "Cvetovac", "Rudovci", "Šopić", "Veliki Crljeni", "Dren", "Vrbovno", "Stepojevac", "Vreoci"],
+  "Mladenovac": ["Crkvine", "Rabrovac", "Senaja", "Jagnjilo", "Pružatovac", "Šepšin", "Koraćica", "Velika Krsna", "Međulužje", "Selters Banja", "Beluće", "Mladenovac (mesto)", "Granice", "Mladenovac selo", "Vlaška", "Rajkovac", "Kovačevac", "Dubona", "Mala Vrbica", "Amerić", "Markovac", "Velika Ivanča", "Kosmaj"],
+  "Obrenovac": ["Krtinska", "Draževac", "Zvečka", "Jasenak", "Baljevac", "Skela", "Zabrežje", "Orašac", "Brović", "Mala Moštanica", "Dren", "Grabovac", "Obrenovac (mesto)", "Piroman", "Stubline", "Ratari", "Urovci", "Veliko polje", "Belo Polje", "Rvati", "Trstenica", "Poljane", "Vukićevica", "Ušće", "Ljubinić", "Konatice", "Brgulice", "Barič", "Mislođin"],
+  "Sopot": ["Ralja", "Sopot (mesto)", "Đurinci", "Drlupa", "Stojnik", "Rogača", "Popović", "Ropočevo", "Sibnica", "Parcani", "Mala Ivanča", "Avala", "Nemenikuće", "Guberevac", "Mali Požarevac", "Slatina", "Kosmaj", "Babe", "Dučina", "Mali Popović"],
+  "Surčin": ["Ledine", "Ne znam tačno / okolina", "Radiofar", "Dobanovci", "Surčin (mesto)", "Bečmen", "Novi Surčin", "Petrovčić", "Jakovo", "Boljevci", "Progar"]
+};
+
+/* English names of municipalities (the Serbian name stays, so it matches the listings) */
+const OPSTINE_EN = {
+  "Novi Beograd": "Novi Beograd (New Belgrade)",
+  "Stari grad": "Stari Grad (Old Town)"
+};
+
+/* English explanation for neighbourhood names that describe a landmark */
+const NASELJA_EN = {
+  "Centar": "Centar (centre of this municipality)",
+  "Ne znam tačno / okolina": "Not sure exactly / surrounding area",
+  "Ada Ciganlija": "Ada Ciganlija (Sava Lake)",
+  "Filmski grad": "Filmski grad (Film City)",
+  "Košutnjak": "Košutnjak (forest park)",
+  "Ibarska magistrala": "Ibarska magistrala (Ibar Highway)",
+  "Blok 16 (TC Ušće)": "Blok 16 (Ušće Shopping Center)",
+  "Blok 18 (Staro sajmište)": "Blok 18 (Staro Sajmište – Old Fairground)",
+  "Blok 34 (Carina)": "Blok 34 (Customs Office)",
+  "Blok 45 (TC Enjub)": "Blok 45 (Enjub Shopping Center)",
+  "Blok 44 (TC Piramida)": "Blok 44 (Piramida Shopping Center)",
+  "Blok 41 (Expo centar)": "Blok 41 (Expo Center)",
+  "Blok 35 (SC 11. april)": "Blok 35 (11. April Sports Center)",
+  "Blok 70 (kineski trž. centar)": "Blok 70 (Chinese Shopping Center)",
+  "Blok 53 (Kvantaš)": "Blok 53 (Kvantaš Market)",
+  "Savski nasip": "Savski nasip (Sava Embankment)",
+  "Palilulska pijaca": "Palilulska pijaca (Palilula Market)",
+  "Botanička bašta": "Botanička bašta (Botanical Garden)",
+  "Mašinski fakultet": "Mašinski fakultet (Faculty of Mechanical Engineering)",
+  "Pančevački most": "Pančevački most (Pančevo Bridge)",
+  "Zrenjaninski put": "Zrenjaninski put (Zrenjanin Road)",
+  "Pančevački put": "Pančevački put (Pančevo Road)",
+  "Palata pravde": "Palata pravde (Palace of Justice)",
+  "Mostarska petlja": "Mostarska petlja (Mostar Interchange)",
+  "Savski trg - Pristanište": "Savski trg – Pristanište (Sava Square – Port)",
+  "Beograd na vodi": "Beograd na vodi (Belgrade Waterfront)",
+  "Ekonomski fakultet": "Ekonomski fakultet (Faculty of Economics)",
+  "Klinički centar": "Klinički centar (Clinical Centre of Serbia)",
+  "Sajam": "Sajam (Belgrade Fair)",
+  "VMA": "VMA (Military Medical Academy)",
+  "Stadion Crvene zvezde": "Stadion Crvene zvezde (Red Star Stadium)",
+  "Stadion Partizana": "Stadion Partizana (Partizan Stadium)",
+  "Trg Republike": "Trg Republike (Republic Square)",
+  "Kalemegdan": "Kalemegdan (Belgrade Fortress park)",
+  "Studentski trg": "Studentski trg (Students' Square)",
+  "Trg Nikole Pašića": "Trg Nikole Pašića (Nikola Pašić Square)",
+  "Dunavski kej": "Dunavski kej (Danube Quay)",
+  "Atelje 212": "Atelje 212 (theatre)",
+  "Skupština": "Skupština (National Assembly)",
+  "Dom omladine": "Dom omladine (Youth Centre)",
+  "Bajlonijeva pijaca": "Bajlonijeva pijaca (Bajloni Market)",
+  "Saobraćajni fakultet": "Saobraćajni fakultet (Faculty of Transport and Traffic Engineering)",
+  "Bioskop Voždovac": "Bioskop Voždovac (Voždovac Cinema)",
+  "Voždovačka crkva": "Voždovačka crkva (Voždovac Church)",
+  "TC Stadion": "TC Stadion (Stadion Shopping Center)",
+  "Farmaceutski fakultet": "Farmaceutski fakultet (Faculty of Pharmacy)",
+  "Cvetni trg": "Cvetni trg (Flower Square)",
+  "Hram svetog Save": "Hram svetog Save (Saint Sava Temple)",
+  "Pravni fakultet": "Pravni fakultet (Faculty of Law)",
+  "Kalenić pijaca": "Kalenić pijaca (Kalenić Market)",
+  "SC Vračar": "SC Vračar (Vračar Sports Center)",
+  "Glavna": "Glavna (Main Street)",
+  "Karađorđev trg": "Karađorđev trg (Karađorđe Square)",
+  "Gornji grad": "Gornji grad (Upper Town)",
+  "Kej": "Kej (Danube Quay)",
+  "Donji grad": "Donji grad (Lower Town)",
+  "Novi grad": "Novi grad (New Town)",
+  "Zelena avenija": "Zelena avenija (Green Avenue)",
+  "Železnička kolonija": "Železnička kolonija (Railway Colony)",
+  "Autoput za Novi Sad": "Autoput za Novi Sad (Novi Sad Motorway)",
+  "Autoput za Zagreb": "Autoput za Zagreb (Zagreb Motorway)",
+  "Cvetkova pijaca": "Cvetkova pijaca (Cvetkova Market)",
+  "Đeram pijaca": "Đeram pijaca (Đeram Market)",
+  "Vukov Spomenik": "Vukov Spomenik (Vuk Karadžić Monument)",
+  "Novo groblje": "Novo groblje (New Cemetery)",
+  "Gradska bolnica": "Gradska bolnica (City Hospital)",
+  "Smederevski put": "Smederevski put (Smederevo Road)",
+  "Zvezdarska šuma": "Zvezdarska šuma (Zvezdara Forest)"
+};
+
+function opstinaEn(o) { return OPSTINE_EN[o] || o; }
+function naseljeEn(n) {
+  if (NASELJA_EN[n]) return NASELJA_EN[n];
+  if (/\(mesto\)$/.test(n)) return n.replace("(mesto)", "(town centre)");
+  if (/ selo$/.test(n)) return n + " (village)";
+  return n;
+}
+
+/* option = [Serbian original, English text, optional English explanation] */
+const RADIUS_OPCIJE = [
+  ["Samo ovaj deo", "Only the selected areas"],
+  ["Okolna naselja do 500 m", "Also nearby areas within 500 m"],
+  ["Do 1 km", "Within 1 km"],
+  ["Do 2 km", "Within 2 km"],
+  ["Nije bitno", "Doesn't matter"]
+];
+
+/* application state — every Set holds the chosen option objects */
+const state = {
+  opstine: {},        // { "Vračar": Set(neighbourhoods, Serbian names) }
+  radius: new Set(),
+  tip: new Set(),
+  povrsinaMin: "", povrsinaMax: "",
+  cenaMin: "", cenaMax: "",
+  nacinKupovine: new Set(), kreditStatus: new Set(),
+  uknjizenost: new Set(),
+  sprat: { min: "", max: "" },
+  spratPosebno: new Set(),
+  lift: new Set(), liftMaxSprat: null,
+  terasa: new Set(),
+  grejanje: new Set(),
+  stanje: new Set(),
+  zgrada: new Set(),
+  orijentacija: new Set(),
+  osvetljenost: new Set(),
+  orijentisanost: new Set(),
+  parking: new Set(),
+  ostave: new Set(),
+  dokumentacija: new Set(),
+  sadrzaji: new Set(),
+  prioriteti: new Set(),
+  dodatno: "",
+  prodajeStan: new Set(),
+  kadaKupovina: new Set(),
+  adaptacija: new Set(),
+  potkrovlje: new Set(),
+  bezTerase: new Set(),
+  odmahUseljiv: new Set(),
+  ljubimci: new Set(),
+  ulica: new Set(),
+  minutiPrevoz: "",
+  minutiSkola: "",
+  pogled2: new Set(),
+  video: new Set(),
+  tipGradnje: new Set(),
+  ime: "",
+  telefon1: "",
+  telefon2: "",
+  email: ""
+};
+
+const PRIORITETI_LISTA = [
+  ["Lokacija", "Location"],
+  ["Cena", "Price"],
+  ["Kvadratura", "Size (m²)"],
+  ["Uknjiženost", "Registered ownership (uknjižen)"],
+  ["Lift", "Lift"],
+  ["Terasa", "Terrace / balcony"],
+  ["Parking", "Parking"],
+  ["Garaža", "Garage"],
+  ["Miran kraj", "Quiet area"],
+  ["Škole", "Schools nearby"],
+  ["Prevoz", "Public transport nearby"],
+  ["Novogradnja", "New building"],
+  ["Starogradnja", "Older building"],
+  ["Luksuz", "Luxury"],
+  ["Svetao stan", "Bright apartment"],
+  ["Pogled", "View"],
+  ["Dobra investicija", "Good investment"]
+];
+
+/* ====================== RENDER ====================== */
+
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+function makeSection(num, title, bodyBuilder) {
+  const sec = el('div', 'section');
+  const header = el('div', 'section-header');
+  header.innerHTML = `<h2><span class="num">${num}.</span>${title}</h2><span class="chevron">▾</span>`;
+  header.onclick = () => { sec.classList.toggle('open'); };
+  const body = el('div', 'section-body');
+  bodyBuilder(body);
+  sec.appendChild(header);
+  sec.appendChild(body);
+  return sec;
+}
+
+function toOpt(o) { return { sr: o[0], en: o[1], hint: o[2] || "" }; }
+
+/* list with check boxes — used when answers need an explanation */
+function buildCheckList(container, options, setRef) {
+  const wrap = el('div', 'check-list');
+  options.map(toOpt).forEach(opt => {
+    const item = el('div', 'check-item');
+    item.innerHTML = `<span class="box"></span><span>${opt.en}${opt.hint ? `<span class="hint">${opt.hint}</span>` : ""}</span>`;
+    item.onclick = () => {
+      if (setRef.has(opt)) { setRef.delete(opt); item.classList.remove('selected'); }
+      else { setRef.add(opt); item.classList.add('selected'); }
+      updateProgress();
+    };
+    wrap.appendChild(item);
+  });
+  container.appendChild(wrap);
+}
+
+/* row of short answer buttons — more than one may be selected */
+function buildChips(container, options, setRef) {
+  const wrap = el('div', 'radio-row');
+  options.map(toOpt).forEach(opt => {
+    const chip = el('div', 'radio-chip', opt.en);
+    chip.onclick = () => {
+      if (setRef.has(opt)) { setRef.delete(opt); chip.classList.remove('selected'); }
+      else { setRef.add(opt); chip.classList.add('selected'); }
+      updateProgress();
+    };
+    wrap.appendChild(chip);
+  });
+  container.appendChild(wrap);
+}
+
+function addLabel(body, text, top) {
+  const label = el('label', 'field-label', text);
+  if (top) label.style.marginTop = top;
+  body.appendChild(label);
+}
+function addNote(body, html) { body.appendChild(el('div', 'info-note', html)); }
+
+/* two number fields */
+function buildMinMax(body, minLabel, maxLabel, minPlaceholder, maxPlaceholder, stateObj, minKey, maxKey) {
+  const grid = el('div', 'grid-2');
+  const minWrap = el('div');
+  minWrap.innerHTML = `<label class="field-label">${minLabel}</label>`;
+  const minInput = el('input');
+  minInput.type = 'number';
+  minInput.inputMode = 'numeric';
+  minInput.placeholder = minPlaceholder;
+  minInput.oninput = () => { stateObj[minKey] = minInput.value; updateProgress(); };
+  minWrap.appendChild(minInput);
+
+  const maxWrap = el('div');
+  maxWrap.innerHTML = `<label class="field-label">${maxLabel}</label>`;
+  const maxInput = el('input');
+  maxInput.type = 'number';
+  maxInput.inputMode = 'numeric';
+  maxInput.placeholder = maxPlaceholder;
+  maxInput.oninput = () => { stateObj[maxKey] = maxInput.value; updateProgress(); };
+  maxWrap.appendChild(maxInput);
+
+  grid.appendChild(minWrap);
+  grid.appendChild(maxWrap);
+  body.appendChild(grid);
+}
+
+/* --- Section 1: Location --- */
+function buildLokacija(body) {
+  addNote(body, 'Belgrade is divided into <b>municipalities</b> (in Serbian: <i>opština</i>). Tap a municipality to see its neighbourhoods, then tap every neighbourhood you are interested in. You may choose neighbourhoods in several municipalities.');
+  Object.keys(OPSTINE).forEach(opstina => {
+    const block = el('div', 'opstina-block');
+    const title = el('div', 'opstina-title');
+    title.innerHTML = `<span class="plus">+</span><span class="name">${opstinaEn(opstina)}</span>`;
+    const naseljaWrap = el('div', 'naselja');
+    OPSTINE[opstina].forEach(n => {
+      const chip = el('div', 'chip', naseljeEn(n));
+      chip.onclick = (ev) => {
+        ev.stopPropagation();
+        if (!state.opstine[opstina]) state.opstine[opstina] = new Set();
+        const set = state.opstine[opstina];
+        if (set.has(n)) { set.delete(n); chip.classList.remove('selected'); }
+        else { set.add(n); chip.classList.add('selected'); }
+        updateProgress();
+      };
+      naseljaWrap.appendChild(chip);
+    });
+    title.onclick = () => {
+      naseljaWrap.classList.toggle('open');
+      title.querySelector('.plus').textContent = naseljaWrap.classList.contains('open') ? '–' : '+';
+    };
+    block.appendChild(title);
+    block.appendChild(naseljaWrap);
+    body.appendChild(block);
+  });
+
+  addLabel(body, 'How far from the selected neighbourhoods may the apartment be? (applies to all selected areas; you may choose more than one)', '12px');
+  buildChips(body, RADIUS_OPCIJE, state.radius);
+}
+
+/* ====================== BUILD THE WHOLE FORM ====================== */
+
+const root = document.getElementById('formRoot');
+
+root.appendChild(makeSection(1, "Location", buildLokacija));
+
+root.appendChild(makeSection(2, "Apartment type (number of rooms)", (body) => {
+  addNote(body, '<b>Important:</b> in Serbia, the number of rooms <b>includes the living room</b>. The kitchen, bathroom and hallway are not counted. Example: a “two-room apartment” (<i>dvosoban</i>) has a living room and one bedroom.');
+  buildCheckList(body, [
+    ["Garsonjera", "Studio (garsonjera)", "One room for living and sleeping, with a kitchen corner (kitchenette)."],
+    ["Jednosoban", "One-room apartment (jednosoban, 1.0)", "One main room for living and sleeping, with a separate kitchen."],
+    ["Jednoiposoban", "One-and-a-half-room apartment (jednoiposoban, 1.5)", "Living room plus one small additional room."],
+    ["Dvosoban", "Two-room apartment (dvosoban, 2.0)", "Living room + 1 bedroom."],
+    ["Dvoiposoban", "Two-and-a-half-room apartment (dvoiposoban, 2.5)", "Living room + 1 bedroom + 1 small room."],
+    ["Trosoban", "Three-room apartment (trosoban, 3.0)", "Living room + 2 bedrooms."],
+    ["Troiposoban", "Three-and-a-half-room apartment (troiposoban, 3.5)", "Living room + 2 bedrooms + 1 small room."],
+    ["Četvorosoban", "Four-room apartment (četvorosoban, 4.0)", "Living room + 3 bedrooms."],
+    ["Veći stan", "Larger apartment (more than four rooms)"],
+    ["Duplex", "Duplex", "An apartment on two levels connected by an internal staircase."],
+    ["Penthouse", "Penthouse", "A luxury apartment on the top floor of the building, usually with a large terrace."]
+  ], state.tip);
+}));
+
+root.appendChild(makeSection(3, "Size (m²)", (body) => {
+  addNote(body, 'Floor area of the apartment in square metres (m²). Please enter numbers only.');
+  buildMinMax(body, "Minimum (m²)", "Maximum (m²)", "e.g. 45", "e.g. 70", state, "povrsinaMin", "povrsinaMax");
+}));
+
+root.appendChild(makeSection(4, "Price (€)", (body) => {
+  addNote(body, 'Total purchase price in euros (€). Please enter numbers only, without dots, commas or spaces — for example <b>180000</b>.');
+  buildMinMax(body, "Minimum (€)", "Maximum (€)", "e.g. 100000", "e.g. 180000", state, "cenaMin", "cenaMax");
+}));
+
+root.appendChild(makeSection(5, "Payment method", (body) => {
+  buildChips(body, [
+    ["Gotovina", "Cash (own funds)"],
+    ["Kredit", "Bank loan (mortgage)"],
+    ["Kombinovano", "Combination of cash and bank loan"]
+  ], state.nacinKupovine);
+  addLabel(body, 'If you are using a bank loan:', '12px');
+  buildChips(body, [
+    ["Banka već odobrila kredit", "The bank has already approved my loan"],
+    ["Tek podnosi zahtev", "I am only now applying for the loan"],
+    ["Nije bitno", "Not applicable"]
+  ], state.kreditStatus);
+}));
+
+root.appendChild(makeSection(6, "Ownership registration", (body) => {
+  addNote(body, 'In Serbia an apartment is <b>registered</b> (<i>uknjižen</i>) when the owner is officially entered in the Real Estate Cadastre (<i>Katastar nepokretnosti</i>). A registered apartment is the safest choice and is required for a bank loan.');
+  buildCheckList(body, [
+    ["Mora biti uknjižen", "Must be registered (uknjižen)"],
+    ["Može predato za legalizaciju", "An application for legalisation has been submitted — acceptable", "The building or apartment is in the official legalisation procedure, which is not yet finished."],
+    ["Može neuknjižen", "Not registered — acceptable"],
+    ["Investitor", "Purchase directly from the developer (investor)", "A new building that is being built or has just been finished; registration follows later."],
+    ["Nije bitno", "Doesn't matter"]
+  ], state.uknjizenost);
+}));
+
+root.appendChild(makeSection(7, "Floor", (body) => {
+  addNote(body, '<b>How floors are numbered in Serbia:</b> the ground floor (<i>prizemlje</i>) is <b>0</b>. Floor <b>1</b> is the first floor above the ground floor, floor 2 is the next one, and so on.');
+  buildMinMax(body, "Lowest acceptable floor", "Highest acceptable floor", "e.g. 1", "e.g. 5", state.sprat, "min", "max");
+  addLabel(body, 'I also accept:', '12px');
+  buildCheckList(body, [
+    ["Suteren", "Semi-basement (suteren)", "Partly below street level."],
+    ["Prizemlje", "Ground floor (prizemlje)"],
+    ["Visoko prizemlje", "Raised ground floor (visoko prizemlje)", "A few steps above street level."],
+    ["Potkrovlje", "Attic floor (potkrovlje)", "Directly under the roof, often with sloping ceilings."],
+    ["Poslednji sprat", "Top floor (poslednji sprat)"]
+  ], state.spratPosebno);
+}));
+
+root.appendChild(makeSection(8, "Lift (elevator)", (body) => {
+  buildChips(body, [
+    ["Obavezan", "Required"],
+    ["Poželjan", "Preferred"],
+    ["Nije bitan", "Not important"]
+  ], state.lift);
+  addLabel(body, 'If the building has no lift — the highest floor you would accept:', '12px');
+  const input = el('input');
+  input.type = 'number';
+  input.inputMode = 'numeric';
+  input.placeholder = 'e.g. 2';
+  input.oninput = () => { state.liftMaxSprat = input.value; updateProgress(); };
+  body.appendChild(input);
+}));
+
+root.appendChild(makeSection(9, "Terrace / balcony", (body) => {
+  buildCheckList(body, [
+    ["Mora", "A terrace or balcony is a must"],
+    ["Lođa", "Loggia (lođa)", "A balcony set into the building, covered on three sides; often closed with glass."],
+    ["Francuski balkon", "French balcony (francuski balkon)", "A full-height glass door with a railing in front — there is no space to stand outside."],
+    ["Nije bitno", "Doesn't matter"]
+  ], state.terasa);
+}));
+
+root.appendChild(makeSection(10, "Heating", (body) => {
+  buildCheckList(body, [
+    ["Centralno", "District heating (centralno grejanje)", "Hot water supplied by the city heating company; usually paid as a fixed monthly amount per m²."],
+    ["CG po potrošnji", "District heating, paid by actual consumption (CG po potrošnji)", "The same city heating, but with heat meters — you pay only for what you use."],
+    ["Gas", "Gas heating (gas)", "The apartment has its own gas boiler."],
+    ["Etažno", "Individual central heating (etažno grejanje)", "The apartment's own boiler (gas, electric or other) with radiators."],
+    ["Toplotna pumpa", "Heat pump (toplotna pumpa)"],
+    ["TA peć", "Electric storage heaters (TA peć)", "Electric heaters that store heat during the cheaper night electricity tariff."],
+    ["Inverter klima", "Inverter air conditioner (inverter klima)", "Used for both heating and cooling."],
+    ["Nije bitno", "Doesn't matter"]
+  ], state.grejanje);
+}));
+
+root.appendChild(makeSection(11, "Condition of the apartment", (body) => {
+  buildCheckList(body, [
+    ["Za renoviranje", "Needs renovation (za renoviranje)"],
+    ["Očuvan", "Well maintained, original condition (očuvan)"],
+    ["Delimično renoviran", "Partly renovated (delimično renoviran)"],
+    ["Renoviran", "Fully renovated (renoviran)"],
+    ["Lux", "Luxury finish (lux)", "High-quality materials and equipment."]
+  ], state.stanje);
+}));
+
+root.appendChild(makeSection(12, "Type of building", (body) => {
+  buildCheckList(body, [
+    ["Novogradnja", "New building (novogradnja)", "A recently built building."],
+    ["Starogradnja", "Older building (starogradnja)", "A building that was constructed earlier (not recently)."]
+  ], state.tipGradnje);
+}));
+
+root.appendChild(makeSection(13, "Building size", (body) => {
+  buildCheckList(body, [
+    ["Mala zgrada", "Small building (only a few apartments)"],
+    ["Do 3 sprata", "Up to 3 floors"],
+    ["Do 5 spratova", "Up to 5 floors"],
+    ["Višespratnica", "High-rise building (more than 5 floors)"],
+    ["Nije bitno", "Doesn't matter"]
+  ], state.zgrada);
+}));
+
+root.appendChild(makeSection(14, "Window direction (compass)", (body) => {
+  addNote(body, 'Which direction should the main windows face? South-facing apartments get the most sun.');
+  buildCheckList(body, [
+    ["Istok", "East"], ["Zapad", "West"], ["Sever", "North"], ["Jug", "South"],
+    ["Jugoistok", "South-east"], ["Jugozapad", "South-west"], ["Severoistok", "North-east"], ["Severozapad", "North-west"],
+    ["Nije bitno", "Doesn't matter"]
+  ], state.orijentacija);
+}));
+
+root.appendChild(makeSection(15, "Natural light", (body) => {
+  buildChips(body, [
+    ["Veoma svetao", "Very bright"],
+    ["Svetao", "Bright"],
+    ["Nije bitno", "Doesn't matter"]
+  ], state.osvetljenost);
+}));
+
+root.appendChild(makeSection(16, "Number of sides with windows", (body) => {
+  addNote(body, 'On how many sides of the building does the apartment have windows? Windows on two or more sides give more light and allow cross-ventilation.');
+  buildChips(body, [
+    ["Jednostrano", "One side"],
+    ["Dvostrano", "Two sides"],
+    ["Trostrano", "Three sides"],
+    ["Četvorostrano", "Four sides"],
+    ["Nije bitno", "Doesn't matter"]
+  ], state.orijentisanost);
+}));
+
+root.appendChild(makeSection(17, "Parking", (body) => {
+  buildCheckList(body, [
+    ["Garaža", "Private garage (garaža)", "A closed garage that belongs only to the apartment."],
+    ["Garažno mesto", "Space in a shared garage (garažno mesto)", "A marked space in the building's common (usually underground) garage."],
+    ["Parking mesto", "Outdoor parking space (parking mesto)", "A marked outdoor space that belongs to the apartment."],
+    ["Slobodan parking", "Free parking in the street nearby"],
+    ["Nije bitno", "Doesn't matter"]
+  ], state.parking);
+}));
+
+root.appendChild(makeSection(18, "Storage", (body) => {
+  buildCheckList(body, [
+    ["Podrum", "Basement storage room (podrum)"],
+    ["Ostava", "Storage room (ostava)"],
+    ["Tavanski prostor", "Attic storage space (tavan)"],
+    ["Nije bitno", "Doesn't matter"]
+  ], state.ostave);
+}));
+
+root.appendChild(makeSection(19, "Legal status", (body) => {
+  buildCheckList(body, [
+    ["Bez tereta", "Free of encumbrances (bez tereta)", "No mortgage, lien or any other legal claim on the apartment."],
+    ["Hipoteka nije problem", "An existing mortgage on the apartment is not a problem"],
+    ["Samo čisti papiri", "Only completely clean documents"]
+  ], state.dokumentacija);
+}));
+
+root.appendChild(makeSection(20, "Nearby amenities", (body) => {
+  buildCheckList(body, [
+    ["Vrtić", "Kindergarten"], ["Škola", "School"], ["Dom zdravlja", "Public health clinic (dom zdravlja)"], ["Bolnica", "Hospital"],
+    ["Autobus", "Bus"], ["Tramvaj", "Tram"], ["Voz", "Train"], ["Park", "Park"], ["Igralište", "Children's playground"],
+    ["Supermarket", "Supermarket"], ["Tržni centar", "Shopping centre"], ["Pijaca", "Open-air food market (pijaca)"],
+    ["Teretana", "Gym"], ["Bazen", "Swimming pool"], ["Šetalište", "Walking promenade"], ["Rekreacija", "Sports and recreation"],
+    ["Restorani", "Restaurants"], ["Kafići", "Cafés"]
+  ], state.sadrzaji);
+}));
+
+root.appendChild(makeSection(21, "What matters most to you", (body) => {
+  body.appendChild(el('div', 'priority-note', 'Choose as many as you like.'));
+  buildCheckList(body, PRIORITETI_LISTA.map(p => [p[0], "⭐ " + p[1]]), state.prioriteti);
+}));
+
+root.appendChild(makeSection(22, "Additional requirements", (body) => {
+  body.appendChild(el('div', 'priority-note', 'Write anything else that is important to you. You may write in English.'));
+  const ta = el('textarea');
+  ta.placeholder = 'e.g. "Must be quiet", "Not on the ground floor", "Preferably a view of a park"...';
+  ta.oninput = () => { state.dodatno = ta.value; updateProgress(); };
+  body.appendChild(ta);
+}));
+
+root.appendChild(makeSection(23, "Additional questions (optional)", (body) => {
+  const rows = [
+    ["Do you need to sell your current apartment before buying?", [["Da","Yes"],["Ne","No"],["Nije bitno","Not applicable"]], "prodajeStan"],
+    ["When do you plan to buy?", [["Odmah","Immediately"],["Do 30 dana","Within 30 days"],["Do 3 meseca","Within 3 months"],["Do 6 meseci","Within 6 months"],["Nije hitno","No hurry"]], "kadaKupovina"],
+    ["Would you accept an apartment that needs renovation?", [["Da","Yes"],["Ne","No"],["Svejedno","Either is fine"]], "adaptacija"],
+    ["Would you accept an attic apartment (potkrovlje)?", [["Da","Yes"],["Ne","No"],["Svejedno","Either is fine"]], "potkrovlje"],
+    ["Would you accept an apartment without a terrace if it meets all your other requirements?", [["Da","Yes"],["Ne","No"]], "bezTerase"],
+    ["Do you want an apartment that is ready to move into immediately?", [["Da","Yes"],["Ne","No"],["Svejedno","Either is fine"]], "odmahUseljiv"],
+    ["Do you have pets, so that a yard or a park nearby is important?", [["Da","Yes"],["Ne","No"],["Svejedno","Either is fine"]], "ljubimci"],
+    ["Do you prefer a quiet street or a lively city area?", [["Mirnu ulicu","Quiet street"],["Gradsku vrevu","Lively city area"],["Nešto između","Something in between"],["Svejedno","Either is fine"]], "ulica"],
+    ["Would you like a view of a park, the river or the city?", [["Da","Yes"],["Ne","No"],["Svejedno","Either is fine"]], "pogled2"]
+  ];
+  rows.forEach(([q, opts, key]) => {
+    addLabel(body, q, '12px');
+    buildChips(body, opts, state[key]);
+  });
+
+  const grid = el('div', 'grid-2');
+  grid.style.marginTop = "14px";
+  const w1 = el('div');
+  w1.innerHTML = `<label class="field-label">Maximum walking time to public transport (minutes)</label>`;
+  const i1 = el('input'); i1.type = 'number'; i1.inputMode = 'numeric'; i1.placeholder = 'e.g. 5';
+  i1.oninput = () => { state.minutiPrevoz = i1.value; updateProgress(); };
+  w1.appendChild(i1);
+  const w2 = el('div');
+  w2.innerHTML = `<label class="field-label">Maximum walking time to school / kindergarten (minutes)</label>`;
+  const i2 = el('input'); i2.type = 'number'; i2.inputMode = 'numeric'; i2.placeholder = 'e.g. 10';
+  i2.oninput = () => { state.minutiSkola = i2.value; updateProgress(); };
+  w2.appendChild(i2);
+  grid.appendChild(w1); grid.appendChild(w2);
+  body.appendChild(grid);
+
+  addLabel(body, 'Which building security features would you like?', '14px');
+  buildCheckList(body, [
+    ["Video nadzor", "Video surveillance (CCTV)"],
+    ["Interfon", "Intercom"],
+    ["Video-interfon", "Video intercom"],
+    ["Kontrolisan pristup (RFID tag/kartica ili PIN kod)", "Controlled entry (RFID tag / card or PIN code)"],
+    ["Fizičko obezbeđenje (24/7)", "Security guard (24/7)"],
+    ["Ograđen kompleks", "Gated complex"],
+    ["Nije važno", "Not important"]
+  ], state.video);
+}));
+
+root.appendChild(makeSection(24, "Your contact details", (body) => {
+  body.appendChild(el('div', 'priority-note', 'Please leave your name and, if you wish, your contact details, so that we can let you know quickly when a suitable apartment becomes available.'));
+
+  addLabel(body, 'Full name');
+  const nameInput = el('input');
+  nameInput.type = 'text';
+  nameInput.placeholder = 'e.g. John Smith';
+  nameInput.oninput = () => { state.ime = nameInput.value; updateProgress(); };
+  body.appendChild(nameInput);
+
+  const grid = el('div', 'grid-2');
+  grid.style.marginTop = "12px";
+
+  const w1 = el('div');
+  w1.innerHTML = `<label class="field-label">Phone 1 (optional)</label>`;
+  const i1 = el('input');
+  i1.type = 'tel';
+  i1.placeholder = 'e.g. +381 64 123 4567';
+  i1.oninput = () => { state.telefon1 = i1.value; updateProgress(); };
+  w1.appendChild(i1);
+
+  const w2 = el('div');
+  w2.innerHTML = `<label class="field-label">Phone 2 (optional)</label>`;
+  const i2 = el('input');
+  i2.type = 'tel';
+  i2.placeholder = 'e.g. +49 151 2345 6789';
+  i2.oninput = () => { state.telefon2 = i2.value; updateProgress(); };
+  w2.appendChild(i2);
+
+  grid.appendChild(w1);
+  grid.appendChild(w2);
+  body.appendChild(grid);
+  body.appendChild(el('div', 'priority-note', 'Please include the country code (for example +381 for Serbia, +49 for Germany).'));
+
+  addLabel(body, 'Email (optional)', '12px');
+  const emailInput = el('input');
+  emailInput.type = 'email';
+  emailInput.placeholder = 'e.g. name@email.com';
+  emailInput.oninput = () => { state.email = emailInput.value; updateProgress(); };
+  body.appendChild(emailInput);
+}));
+
+/* open the first section immediately */
+root.querySelector('.section').classList.add('open');
+
+/* ====================== PROGRESS ====================== */
+
+function countAnswered() {
+  let answered = 0, total = 24;
+  if (Object.keys(state.opstine).some(k => state.opstine[k].size > 0)) answered++;
+  if (state.tip.size > 0) answered++;
+  if (state.povrsinaMin || state.povrsinaMax) answered++;
+  if (state.cenaMin || state.cenaMax) answered++;
+  if (state.nacinKupovine.size > 0) answered++;
+  if (state.uknjizenost.size > 0) answered++;
+  if (state.sprat.min || state.sprat.max || state.spratPosebno.size > 0) answered++;
+  if (state.lift.size > 0) answered++;
+  if (state.terasa.size > 0) answered++;
+  if (state.grejanje.size > 0) answered++;
+  if (state.stanje.size > 0) answered++;
+  if (state.tipGradnje.size > 0) answered++;
+  if (state.zgrada.size > 0) answered++;
+  if (state.orijentacija.size > 0) answered++;
+  if (state.osvetljenost.size > 0) answered++;
+  if (state.orijentisanost.size > 0) answered++;
+  if (state.parking.size > 0) answered++;
+  if (state.ostave.size > 0) answered++;
+  if (state.dokumentacija.size > 0) answered++;
+  if (state.sadrzaji.size > 0) answered++;
+  if (state.prioriteti.size > 0) answered++;
+  if (state.dodatno) answered++;
+  if (state.prodajeStan.size > 0 || state.kadaKupovina.size > 0) answered++;
+  if (state.ime || state.telefon1 || state.telefon2 || state.email) answered++;
+  return { answered, total };
+}
+
+function updateProgress() {
+  const { answered, total } = countAnswered();
+  const pct = Math.min(100, Math.round((answered / total) * 100));
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '%';
+}
+
+/* ====================== SUMMARY / SENDING ====================== */
+
+function j(set, lang) { return [...set].map(o => o[lang]).join(", "); }
+
+/* English summary — shown to the buyer and sent by WhatsApp / Viber / SMS / email */
+function buildSummaryText() {
+  const L = "en", lines = [];
+  lines.push("📋 DESIRED APARTMENT PROFILE");
+  lines.push("");
+
+  if (state.ime || state.telefon1 || state.telefon2 || state.email) {
+    if (state.ime) lines.push(`👤 Name: ${state.ime}`);
+    if (state.telefon1) lines.push(`📞 Phone 1: ${state.telefon1}`);
+    if (state.telefon2) lines.push(`📞 Phone 2: ${state.telefon2}`);
+    if (state.email) lines.push(`✉️ Email: ${state.email}`);
+    lines.push("");
+  }
+
+  const opstineList = Object.keys(state.opstine).filter(k => state.opstine[k].size > 0);
+  if (opstineList.length) {
+    lines.push("📍 Location:");
+    opstineList.forEach(o => {
+      lines.push(`  ${opstinaEn(o)}: ${[...state.opstine[o]].map(naseljeEn).join(", ")}`);
+    });
+    if (state.radius.size) lines.push(`  Distance: ${j(state.radius, L)}`);
+    lines.push("");
+  }
+
+  if (state.tip.size) lines.push(`🏠 Apartment type: ${j(state.tip, L)}`);
+  if (state.povrsinaMin || state.povrsinaMax) lines.push(`📐 Size: ${state.povrsinaMin || "?"} – ${state.povrsinaMax || "?"} m²`);
+  if (state.cenaMin || state.cenaMax) lines.push(`💰 Price: ${state.cenaMin || "?"} – ${state.cenaMax || "?"} €`);
+  if (state.nacinKupovine.size) lines.push(`💳 Payment: ${j(state.nacinKupovine, L)}${state.kreditStatus.size ? " (" + j(state.kreditStatus, L) + ")" : ""}`);
+  if (state.uknjizenost.size) lines.push(`📄 Ownership registration: ${j(state.uknjizenost, L)}`);
+  if (state.sprat.min || state.sprat.max) lines.push(`🏢 Floor: ${state.sprat.min || "?"} – ${state.sprat.max || "?"} (0 = ground floor)`);
+  if (state.spratPosebno.size) lines.push(`   Also accepts: ${j(state.spratPosebno, L)}`);
+  if (state.lift.size) lines.push(`🛗 Lift: ${j(state.lift, L)}${state.liftMaxSprat ? " (without a lift: up to floor " + state.liftMaxSprat + ")" : ""}`);
+  if (state.terasa.size) lines.push(`🌿 Terrace / balcony: ${j(state.terasa, L)}`);
+  if (state.grejanje.size) lines.push(`🔥 Heating: ${j(state.grejanje, L)}`);
+  if (state.stanje.size) lines.push(`🛠️ Condition: ${j(state.stanje, L)}`);
+  if (state.tipGradnje.size) lines.push(`🏗️ Type of building: ${j(state.tipGradnje, L)}`);
+  if (state.zgrada.size) lines.push(`🏗️ Building size: ${j(state.zgrada, L)}`);
+  if (state.orijentacija.size) lines.push(`🧭 Window direction: ${j(state.orijentacija, L)}`);
+  if (state.osvetljenost.size) lines.push(`☀️ Natural light: ${j(state.osvetljenost, L)}`);
+  if (state.orijentisanost.size) lines.push(`🔲 Sides with windows: ${j(state.orijentisanost, L)}`);
+  if (state.parking.size) lines.push(`🚗 Parking: ${j(state.parking, L)}`);
+  if (state.ostave.size) lines.push(`📦 Storage: ${j(state.ostave, L)}`);
+  if (state.dokumentacija.size) lines.push(`📑 Legal status: ${j(state.dokumentacija, L)}`);
+  if (state.sadrzaji.size) lines.push(`🏘️ Nearby amenities: ${j(state.sadrzaji, L)}`);
+  if (state.prioriteti.size) lines.push(`Priorities: ${j(state.prioriteti, L)}`);
+  if (state.dodatno) lines.push(`📝 Additional requirements: ${state.dodatno}`);
+
+  lines.push("");
+  lines.push("— Additional questions —");
+  if (state.prodajeStan.size) lines.push(`Needs to sell own apartment first: ${j(state.prodajeStan, L)}`);
+  if (state.kadaKupovina.size) lines.push(`Planned purchase: ${j(state.kadaKupovina, L)}`);
+  if (state.adaptacija.size) lines.push(`Accepts an apartment that needs renovation: ${j(state.adaptacija, L)}`);
+  if (state.potkrovlje.size) lines.push(`Accepts an attic apartment: ${j(state.potkrovlje, L)}`);
+  if (state.bezTerase.size) lines.push(`Accepts an apartment without a terrace: ${j(state.bezTerase, L)}`);
+  if (state.odmahUseljiv.size) lines.push(`Ready to move in immediately: ${j(state.odmahUseljiv, L)}`);
+  if (state.ljubimci.size) lines.push(`Pets (yard / park important): ${j(state.ljubimci, L)}`);
+  if (state.ulica.size) lines.push(`Street: ${j(state.ulica, L)}`);
+  if (state.pogled2.size) lines.push(`View of a park / river / city: ${j(state.pogled2, L)}`);
+  if (state.minutiPrevoz) lines.push(`Max. walking time to public transport: ${state.minutiPrevoz} min`);
+  if (state.minutiSkola) lines.push(`Max. walking time to school / kindergarten: ${state.minutiSkola} min`);
+  if (state.video.size) lines.push(`Building security: ${j(state.video, L)}`);
+
+  return lines.join("\n");
+}
+
+/* Serbian translation — same structure as the Serbian form; added only to the email for the agency */
+function buildSummaryTextSr() {
+  const L = "sr", lines = [];
+  lines.push("📋 PROFIL ŽELJENOG STANA (strani kupac — upitnik na engleskom)");
+  lines.push("");
+
+  if (state.ime || state.telefon1 || state.telefon2 || state.email) {
+    if (state.ime) lines.push(`👤 Ime: ${state.ime}`);
+    if (state.telefon1) lines.push(`📞 Telefon 1: ${state.telefon1}`);
+    if (state.telefon2) lines.push(`📞 Telefon 2: ${state.telefon2}`);
+    if (state.email) lines.push(`✉️ Email: ${state.email}`);
+    lines.push("");
+  }
+
+  const opstineList = Object.keys(state.opstine).filter(k => state.opstine[k].size > 0);
+  if (opstineList.length) {
+    lines.push("📍 Lokacija:");
+    opstineList.forEach(o => {
+      lines.push(`  ${o}: ${[...state.opstine[o]].join(", ")}`);
+    });
+    if (state.radius.size) lines.push(`  Radijus: ${j(state.radius, L)}`);
+    lines.push("");
+  }
+
+  if (state.tip.size) lines.push(`🏠 Tip: ${j(state.tip, L)}`);
+  if (state.povrsinaMin || state.povrsinaMax) lines.push(`📐 Površina: ${state.povrsinaMin || "?"} – ${state.povrsinaMax || "?"} m²`);
+  if (state.cenaMin || state.cenaMax) lines.push(`💰 Cena: ${state.cenaMin || "?"} – ${state.cenaMax || "?"} €`);
+  if (state.nacinKupovine.size) lines.push(`💳 Način kupovine: ${j(state.nacinKupovine, L)}${state.kreditStatus.size ? " (" + j(state.kreditStatus, L) + ")" : ""}`);
+  if (state.uknjizenost.size) lines.push(`📄 Uknjiženost: ${j(state.uknjizenost, L)}`);
+  if (state.sprat.min || state.sprat.max) lines.push(`🏢 Sprat: ${state.sprat.min || "?"} – ${state.sprat.max || "?"}`);
+  if (state.spratPosebno.size) lines.push(`   Posebno prihvata: ${j(state.spratPosebno, L)}`);
+  if (state.lift.size) lines.push(`🛗 Lift: ${j(state.lift, L)}${state.liftMaxSprat ? " (bez lifta do sprata " + state.liftMaxSprat + ")" : ""}`);
+  if (state.terasa.size) lines.push(`🌿 Terasa: ${j(state.terasa, L)}`);
+  if (state.grejanje.size) lines.push(`🔥 Grejanje: ${j(state.grejanje, L)}`);
+  if (state.stanje.size) lines.push(`🛠️ Stanje: ${j(state.stanje, L)}`);
+  if (state.tipGradnje.size) lines.push(`🏗️ Tip gradnje: ${j(state.tipGradnje, L)}`);
+  if (state.zgrada.size) lines.push(`🏗️ Zgrada: ${j(state.zgrada, L)}`);
+  if (state.orijentacija.size) lines.push(`🧭 Geografska orijentacija: ${j(state.orijentacija, L)}`);
+  if (state.osvetljenost.size) lines.push(`☀️ Osvetljenost: ${j(state.osvetljenost, L)}`);
+  if (state.orijentisanost.size) lines.push(`🔲 Orijentacija: ${j(state.orijentisanost, L)}`);
+  if (state.parking.size) lines.push(`🚗 Parking: ${j(state.parking, L)}`);
+  if (state.ostave.size) lines.push(`📦 Ostave: ${j(state.ostave, L)}`);
+  if (state.dokumentacija.size) lines.push(`📑 Dokumentacija: ${j(state.dokumentacija, L)}`);
+  if (state.sadrzaji.size) lines.push(`🏘️ Sadržaji u blizini: ${j(state.sadrzaji, L)}`);
+  if (state.prioriteti.size) lines.push(`Prioriteti: ${[...state.prioriteti].map(o => "⭐ " + o.sr).join(", ")}`);
+  if (state.dodatno) lines.push(`📝 Dodatno (napisao kupac): ${state.dodatno}`);
+
+  lines.push("");
+  lines.push("— Dodatna pitanja —");
+  if (state.prodajeStan.size) lines.push(`Prodaje stan pre kupovine: ${j(state.prodajeStan, L)}`);
+  if (state.kadaKupovina.size) lines.push(`Planirana kupovina: ${j(state.kadaKupovina, L)}`);
+  if (state.adaptacija.size) lines.push(`Prihvata adaptaciju: ${j(state.adaptacija, L)}`);
+  if (state.potkrovlje.size) lines.push(`Prihvata potkrovlje: ${j(state.potkrovlje, L)}`);
+  if (state.bezTerase.size) lines.push(`Prihvata bez terase: ${j(state.bezTerase, L)}`);
+  if (state.odmahUseljiv.size) lines.push(`Odmah useljiv: ${j(state.odmahUseljiv, L)}`);
+  if (state.ljubimci.size) lines.push(`Kućni ljubimci bitni: ${j(state.ljubimci, L)}`);
+  if (state.ulica.size) lines.push(`Ulica: ${j(state.ulica, L)}`);
+  if (state.pogled2.size) lines.push(`Pogled na park/reku/grad: ${j(state.pogled2, L)}`);
+  if (state.minutiPrevoz) lines.push(`Minuta peške do prevoza: ${state.minutiPrevoz}`);
+  if (state.minutiSkola) lines.push(`Minuta peške do škole/vrtića: ${state.minutiSkola}`);
+  if (state.video.size) lines.push(`Zgrada: ${j(state.video, L)}`);
+
+  return lines.join("\n");
+}
+
+function showSummary() {
+  const text = buildSummaryText();
+  document.getElementById('summaryText').textContent = text;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+/* ====== agency phone number and email ====== */
+const AGENCIJA_WHATSAPP_BROJ = "381641180879"; // without + and without spaces
+const AGENCIJA_EMAIL = "stanzasvakidan@gmail.com";
+const WEB3FORMS_KEY = "014bbdb8-bc8e-4390-9a88-dfbfa8d63676"; // public key, not a secret
+
+function sendWhatsApp() {
+  const text = encodeURIComponent(buildSummaryText());
+  const url = `https://wa.me/${AGENCIJA_WHATSAPP_BROJ}?text=${text}`;
+  window.open(url, '_blank');
+}
+
+function copyFullTextSilently() {
+  const fullText = buildSummaryText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(fullText).catch(() => {});
+  }
+}
+
+function sendViber() {
+  copyFullTextSilently();
+  const shortMsg = "📋 I am sending you my desired apartment profile. The full text has been copied — please paste it here (press and hold the message field → Paste).";
+  window.location.href = `viber://forward?text=${encodeURIComponent(shortMsg)}`;
+  const statusEl = document.getElementById('sendStatus');
+  statusEl.style.color = "#9c9890";
+  statusEl.textContent = "Your full profile has been copied. When Viber opens, press and hold the message field and choose “Paste”.";
+}
+
+function sendSMS() {
+  const text = encodeURIComponent(buildSummaryText());
+  // the format differs by device (iOS uses &body=, Android usually ?body=)
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const url = isIOS
+    ? `sms:+${AGENCIJA_WHATSAPP_BROJ}&body=${text}`
+    : `sms:+${AGENCIJA_WHATSAPP_BROJ}?body=${text}`;
+  window.location.href = url;
+}
+
+function sendFormSubmit() {
+  const statusEl = document.getElementById('sendStatus');
+  const btn = document.getElementById('submitBtn');
+  const text = buildSummaryText()
+    + "\n\n==============================\n🇷🇸 PREVOD NA SRPSKI (za agenciju)\n==============================\n\n"
+    + buildSummaryTextSr();
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+  statusEl.textContent = "";
+
+  statusEl.style.color = "#9c9890";
+  statusEl.textContent = "Sending is in progress and may take a moment. Please do not close this page and do not send again.";
+  const sporo = setTimeout(() => {
+    statusEl.textContent = "Sending is taking longer than usual, but it is still in progress. Please wait and do not send again.";
+  }, 15000);
+  const ctrl = new AbortController();
+  const tmo = setTimeout(() => ctrl.abort(), 120000);
+
+  fetch("https://api.web3forms.com/submit", {
+    method: 'POST',
+    signal: ctrl.signal,
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_KEY,
+      subject: "Novi profil željenog stana — STRANI KUPAC (engleski)",
+      from_name: "Upitnik za stan (EN)",
+      message: text
+    })
+  })
+  .then(res => res.json().then(data => ({ ok: res.ok, data })))
+  .then(({ ok, data }) => {
+    clearTimeout(tmo); clearTimeout(sporo);
+    btn.disabled = false;
+    btn.textContent = "Send profile";
+    const uspeh = ok && data && (data.success === true || data.success === "true");
+    if (uspeh) {
+      statusEl.style.color = "#8fce8f";
+      statusEl.textContent = "✓ Your profile has been sent successfully. Thank you!";
+    } else {
+      statusEl.style.color = "#e08a8a";
+      statusEl.textContent = "Sending was not confirmed. Please try again or send it via WhatsApp.";
+    }
+  })
+  .catch(err => {
+    clearTimeout(tmo); clearTimeout(sporo);
+    btn.disabled = false;
+    btn.textContent = "Send profile";
+    statusEl.style.color = "#e08a8a";
+    statusEl.textContent = "We did not receive a confirmation, but your profile may still have arrived. Please wait a few minutes before sending again, or send it via WhatsApp.";
+  });
+}
+
+function copyText() {
+  const text = buildSummaryText();
+  navigator.clipboard.writeText(text).then(() => {
+    alert("The text has been copied.");
+  }).catch(() => {
+    alert("Copying did not work — please select the text manually.");
+  });
+}
+
+function resetForm() {
+  if (!confirm("Are you sure you want to delete all your answers?")) return;
+  location.reload();
+}
+
+updateProgress();
+</script>
+</body>
+</html>
